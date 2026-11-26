@@ -1,0 +1,10 @@
+{
+  "purpose": "Independent Bite baseline and flag-covered visual upgrade",
+  "sourceRepository": "Harsh16Bhardwaj/releasepilot",
+  "sourceCommit": "830842145707051ec007d4991c688831119eb3d2",
+  "flag": "menu_redesign",
+  "baselineTag": "demo-baseline-v1",
+  "upgradeTag": "demo-redesign-v1",
+  "remote": null,
+  "containsCredentials": false
+}
