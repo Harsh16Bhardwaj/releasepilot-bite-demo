@@ -75,7 +75,17 @@ export function metrics(data: BiteData, q: MetricQuery, now = Date.now()) {
       `SELECT s.*,
     EXISTS(SELECT 1 FROM events e WHERE e.session_id=s.id AND e.name='add_to_cart') AS cart,
     EXISTS(SELECT 1 FROM events e WHERE e.session_id=s.id AND e.name='checkout_start') AS checkout,
-    EXISTS(SELECT 1 FROM events e WHERE e.session_id=s.id AND e.name IN ('item_click','add_to_cart','checkout_start')) AS engaged
+    EXISTS(SELECT 1 FROM events e WHERE e.session_id=s.id AND e.name IN ('item_click','add_to_cart','checkout_start')) AS engaged,
+    CASE WHEN s.completed IS NOT NULL THEN (
+      SELECT COALESCE(SUM(gap_ms), 0)
+      FROM (
+        SELECT e.created - LAG(e.created) OVER (ORDER BY e.created, e.id) AS gap_ms
+        FROM events e
+        WHERE e.session_id=s.id AND e.name='active_time'
+          AND e.created>=s.created AND e.created<=s.completed
+      )
+      WHERE gap_ms > 0 AND gap_ms <= 16000
+    ) END AS active_ms
     FROM sessions s WHERE ${clause} LIMIT 50001`,
     )
     .all(...params) as any[];
@@ -87,6 +97,8 @@ export function metrics(data: BiteData, q: MetricQuery, now = Date.now()) {
   for (const version of ["original", "redesign"]) {
     const cohort = sessions.filter((s) => s.version === version);
     const finished = cohort.filter((s) => s.completed !== null);
+    const engaged = finished.filter((s) => s.engaged).length;
+    const activeMs = finished.reduce((total, s) => total + s.active_ms, 0);
     // Only completed sessions contribute to frozen request statistics.
     const requests = data.db
       .prepare(
@@ -107,10 +119,10 @@ export function metrics(data: BiteData, q: MetricQuery, now = Date.now()) {
         finished.filter((s) => s.checkout).length,
         finished.length,
       ),
-      bounceRatePercent: percent(
-        finished.filter((s) => !s.engaged).length,
-        finished.length,
-      ),
+      bounceRatePercent: percent(finished.length - engaged, finished.length),
+      engagementRatePercent: percent(engaged, finished.length),
+      avgActiveSeconds: finished.length ? activeMs / finished.length / 1000 : null,
+      activeTimeObservedSessions: finished.filter((s) => s.active_ms > 0).length,
       requests: requests.length,
       errors: requests.filter((r) => r.status >= 500).length,
       errorRatePercent: percent(
