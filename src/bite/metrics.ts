@@ -107,6 +107,10 @@ export function metrics(data: BiteData, q: MetricQuery, now = Date.now()) {
         finished.filter((s) => s.checkout).length,
         finished.length,
       ),
+      engagementRatePercent: percent(
+        finished.filter((s) => s.engaged).length,
+        finished.length,
+      ),
       bounceRatePercent: percent(
         finished.filter((s) => !s.engaged).length,
         finished.length,
