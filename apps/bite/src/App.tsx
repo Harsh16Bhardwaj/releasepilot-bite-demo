@@ -298,8 +298,8 @@ export function App() {
       clearInterval(t);
     };
   }, [modal]);
-  // menu_redesign: server-issued Flagsmith version; original is the safe fallback.
-  const redesigned = session?.version === "redesign";
+  // Proposed visual refresh for every visitor.
+  const redesigned = true;
   return (
     <div className={redesigned ? "app redesign" : "app original"}>
       <div className="lab-bar">
