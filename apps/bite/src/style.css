@@ -1316,94 +1316,94 @@ h1 em {
   }
 }
 /* The original is a fully usable baseline with a visibly less considered layout. */
-.app .hero {
+.original .hero {
   height: 210px;
   background: #f1f1f1;
   border-radius: 3px;
 }
-.app .hero-content {
+.original .hero-content {
   padding: 22px 27px;
   width: 100%;
 }
-.app h1 {
+.original h1 {
   font-family: Arial, sans-serif;
   font-size: 2.1rem;
   line-height: 1.2;
   letter-spacing: -0.8px;
   margin: 10px 0;
 }
-.app h1 br {
+.original h1 br {
   display: none;
 }
-.app h1 em {
+.original h1 em {
   font-family: Arial, sans-serif;
   font-style: normal;
   font-weight: 700;
   letter-spacing: 0;
   color: inherit;
 }
-.app .hero-art,
-.app .hero-social {
+.original .hero-art,
+.original .hero-social {
   display: none;
 }
-.app .hero-eyebrow {
+.original .hero-eyebrow {
   letter-spacing: 0.5px;
 }
-.app .hero-content p br {
+.original .hero-content p br {
   display: none;
 }
-.app .hero-content p {
+.original .hero-content p {
   margin-bottom: 10px;
 }
-.app .food-grid {
+.original .food-grid {
   grid-template-columns: 1fr;
   gap: 10px;
 }
-.app .food-card {
+.original .food-card {
   display: flex;
   border-radius: 4px;
 }
-.app .food-photo {
+.original .food-photo {
   width: 145px;
   height: 145px;
   flex-shrink: 0;
 }
-.app .food-info {
+.original .food-info {
   flex: 1;
   padding: 13px 18px;
 }
-.app .food-info p {
+.original .food-info p {
   min-height: 0;
   margin: 5px 0 11px;
   max-width: 550px;
 }
-.app .food-topline {
+.original .food-topline {
   margin-bottom: 3px;
 }
-.app .food-bottom {
+.original .food-bottom {
   justify-content: start;
   gap: 25px;
 }
-.app .food-name {
+.original .food-name {
   font-size: 0.93rem;
 }
-.app .category-tabs button {
+.original .category-tabs button {
   border-radius: 3px;
 }
-.app .category-tabs .active {
+.original .category-tabs .active {
   background: #686e67;
   border-color: #686e67;
 }
-.app .offer {
+.original .offer {
   border-radius: 3px;
 }
-.app .restaurant-mark {
+.original .restaurant-mark {
   border-radius: 4px;
 }
-.app .food-tag {
+.original .food-tag {
   display: none;
 }
-.app .menu-note {
+.original .menu-note {
   padding-top: 22px;
 }
 @media (min-width: 1500px) {
@@ -1648,30 +1648,30 @@ h1 em {
     font-size: 0.63rem;
     gap: 8px;
   }
-  .app .food-photo {
+  .original .food-photo {
     width: 100px;
     height: 150px;
   }
-  .app .food-info {
+  .original .food-info {
     padding: 11px;
   }
-  .app .food-name {
+  .original .food-name {
     font-size: 0.8rem;
   }
-  .app .food-info p {
+  .original .food-info p {
     font-size: 0.65rem;
   }
-  .app .food-bottom {
+  .original .food-bottom {
     gap: 12px;
   }
-  .app .add-button {
+  .original .add-button {
     min-width: 64px;
     gap: 6px;
   }
-  .app .hero {
+  .original .hero {
     height: 220px;
   }
-  .app .hero-content p {
+  .original .hero-content p {
     max-width: none;
   }
 }
@@ -1994,32 +1994,32 @@ h1 em {
   .detail-image {
     height: 210px;
   }
-  .app .hero {
+  .original .hero {
     height: 215px;
   }
-  .app .hero-content {
+  .original .hero-content {
     padding: 18px;
   }
-  .app h1 {
+  .original h1 {
     font-size: 1.7rem;
   }
-  .app .food-grid {
+  .original .food-grid {
     grid-template-columns: 1fr;
   }
-  .app .food-photo {
+  .original .food-photo {
     height: 153px;
     width: 112px;
   }
-  .app .food-name {
+  .original .food-name {
     min-height: 0;
   }
-  .app .food-info p {
+  .original .food-info p {
     font-size: 0.68rem;
   }
-  .app .food-bottom {
+  .original .food-bottom {
     gap: 25px;
   }
-  .app .food-tag {
+  .original .food-tag {
     display: none;
   }
   .toast {

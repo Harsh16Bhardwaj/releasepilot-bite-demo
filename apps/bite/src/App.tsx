@@ -298,7 +298,8 @@ export function App() {
       clearInterval(t);
     };
   }, [modal]);
-  const redesigned = false; // Baseline: original presentation for every visitor.
+  // Proposed visual refresh for every visitor.
+  const redesigned = true;
   return (
     <div className={redesigned ? "app redesign" : "app original"}>
       <div className="lab-bar">
