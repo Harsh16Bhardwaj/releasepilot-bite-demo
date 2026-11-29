@@ -299,7 +299,7 @@ export function App() {
     };
   }, [modal]);
   // Proposed visual refresh for every visitor.
-  const redesigned = true;
+  const redesigned = session?.version === "redesign";
   return (
     <div className={redesigned ? "app redesign" : "app original"}>
       <div className="lab-bar">
