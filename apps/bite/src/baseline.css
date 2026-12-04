@@ -52,3 +52,10 @@
 @media (max-width: 600px) {
   .original .hero-content { padding: 18px; }
 }
+
+/* Promotion-first experiment: original users retain their existing layout.
+   The server-issued menu_redesign assignment selects this treatment path. */
+.redesign .hero { min-height: 480px; }
+.redesign .food-info p { display: none; }
+.redesign .food-grid { gap: 32px; }
+@media (max-width: 600px) { .redesign .hero { min-height: 350px; } }
